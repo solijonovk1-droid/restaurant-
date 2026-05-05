@@ -13,8 +13,23 @@ import { Restaurant, MenuItem } from "@/types";
 
 const RESTAURANTS_COLLECTION = "restaurants";
 const MENUS_COLLECTION = "menus";
+const MAIN_RESTAURANT_ID = "main-restaurant";
 
 export const restaurantService = {
+  async getMainRestaurant(): Promise<Restaurant | null> {
+    try {
+      // In a single-restaurant app, we usually have one fixed ID or fetch the first one
+      const restaurant = await this.getRestaurantById(MAIN_RESTAURANT_ID);
+      if (restaurant) return restaurant;
+      
+      // Fallback to first available if main-restaurant ID doesn't exist
+      const all = await this.getAllRestaurants();
+      return all.length > 0 ? all[0] : null;
+    } catch (error) {
+      console.error("Error fetching main restaurant:", error);
+      return null;
+    }
+  },
   async getAllRestaurants(): Promise<Restaurant[]> {
     try {
       const querySnapshot = await getDocs(collection(db, RESTAURANTS_COLLECTION));

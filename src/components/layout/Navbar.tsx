@@ -14,9 +14,9 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Asosiy', href: '/' },
-    { name: 'Kashf qilish', href: '/explore' },
-    { name: 'Band qilish', href: '/reservations' },
-    { name: 'AI Tavsiya', href: '/ai-suggest' },
+    { name: 'Menyu', href: '/menu' },
+    { name: 'Band qilish', href: '/book' },
+    { name: 'Biz haqimizda', href: '/about' },
   ];
 
   return (
